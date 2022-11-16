@@ -8,10 +8,12 @@ Game Boy的master clock頻率大約是4MHz，而我們可觀察到CPU動作的�
 
 接下來要思考的是模擬器的精確度，大致上可以分為以下幾個等級：
 
-1. Instruction Level：CPU每完成一道指令後再去處理其他元件。舉例來說，一個CPU指令花費了4個M-cycle，外部元件會在其後瞬間完成需要4個M-cycle的工作。
-2. M-cycle Level：CPU每完成一個M-cycle內可達成的步驟就去處理其他元件。
-3. T-cycle Level：master clock的週期依照社群慣例又被稱為T-cycle，許多CPU以外的元件是依照這個週期在運作。精確度到這個地步有什麼意義呢？與interrupt事件的處理有很大的關係。
+1. Instruction level：CPU每完成一道指令後再去處理其他元件。舉例來說，一個CPU指令花費了4個M-cycle，外部元件會在其後瞬間完成需要4個M-cycle的工作。
+2. M-cycle level：CPU每完成一個M-cycle內可達成的步驟就去處理其他元件。
+3. T-cycle level：master clock的週期依照社群慣例又被稱為T-cycle，許多CPU以外的元件是依照這個週期在運作。精確度到這個地步有什麼意義呢？與interrupt事件的處理有很大的關係。
 
 CPU在每個指令執行完成後會檢查是否有需要處理interrupt事件，如果這個檢查發生在interrupt事件之後，那CPU就會在下一個cycle處理；反之，則會在下次檢查的時候才能察覺到導致這個事件的處理必須再延後一個cycle，甚至有可能因為其他事件或是下個CPU指令的影響（改變了暫存器的內容），最終判斷為錯誤的interrupt類別或是沒有interrupt發生。
 
 要注意的是，即便實作的是精確度最低的等級，也不代表必定會與高精確度模擬器存在人類可視的區別，這一切取決於實際運行了什麼指令。在某些情況下，精確度不夠而沒有正確處理interrupt事件甚至會導致遊戲崩潰，但這種情況可以說只發生在極少數的遊戲。另一方面，實作更高精確度的模擬器並非完全沒有壞處，我的判斷是會犧牲執行效率，因為每個指令得刻意再細分成更多小步驟，在想要維持程式碼可讀性的前提下必然造成更多的參數傳遞、函數呼叫；計時器的同步化也必須以更高的頻率執行，才能得到更小的時間維度。後來我找到了[這篇文章](https://mgba.io/2017/04/30/emulation-accuracy/)，某種程度上證實了我的想法。
+
+最終我的決定是先以M-cycle level的精確度去實作，因為instruction level若想在之後提高至M-cycle level，在程式的架構上會需要一定程度的重整；而要把M-cycle level要提高到T-cycle level具體來說要做哪些事情我是還不了解的，但至少以CPU的部分來說不會有大幅的改變，畢竟CPU動作的最小單位就是M-cycle。至於interrupt檢查這件事情，可以想成它是根據另一個非同步的M-cycle clock在執行，甚至不實作在CPU內部也是可行的。
