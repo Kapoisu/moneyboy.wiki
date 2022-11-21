@@ -1,0 +1,1 @@
+陸續又找了幾天的資料才繼續做，因為以前嘗試實作CPU時直接用把每個指令寫在一個函數，沒有想過要怎麼分步驟。整理完資料以後大概只有[Complete Technical Reference](https://gekkio.fi/files/gb-docs/gbctr.pdf)裡面有把指令細分到每個M-cycle做了什麼，雖然並不是每個指令都有，但是對於模擬器來說影響應該不大，本來不同等級的cycle accuracy就只有在特定情況下才能觀察到差別。這份文件裡面還有提到Gameboy CPU的fetch/execute重疊機制，簡單來說就是fetch會在上一個指令的最後一個M-cycle就執行，似乎是可以增加效率。我弄了一個簡單的CPU迴圈有把這個機制做出來，目前來說還不清楚如果不把這個模擬出來會有什麼影響。
