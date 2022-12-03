@@ -9,7 +9,7 @@
 Flag暫存器我也做了額外處理，因為所有的指令都不會以1-byte資料的形式使用它，只會存取某些位元，而且我原本的Registers是struct，全是公開成員，另外定義一個FlagRegister class可以保持Flag的invariant。最後再用operator[]配合bitset、enum class來存取特定flag，成果簡直妙不可言。
 
 於是暫存器最終的架構如下：
-```
+```c++
 struct Registers {
     FlagRegister f;
     std::uint8_t a;
