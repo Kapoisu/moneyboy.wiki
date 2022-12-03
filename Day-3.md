@@ -6,7 +6,7 @@
 
 暫存器的結構我也是反覆思考，重構了不少次。一開始為了讓我可以存取最小單位的資料（1-byte），我把stack pointer跟program counter以外的暫存器都設定成std::uint8_t。後來實作到一半發現實在太難用了，因為常碰到一些指令需要以2-byte為單位做計算，這時候我必須用函數先合成一個std::uint16_t，做完計算還要分裂再分別存到原本的std::uint8_t。我想了很久後決定實作一個PairedRegister類別，內部資料以std::uint16_t儲存，用setter跟getter去存取高位元跟低位元。在處理1-byte資料時雖然不像之前可以用.b、.c這樣去存取，但還勉強可以接受；重要的是處理2-byte資料時便利性大幅提升，因為可以自定義很多運算子，包含++、--、=、std::uint16()等等。
 
-Flag暫存器我也做了額外處理，因為所有的指令都不會以1-byte資料的形式使用它，只會存取某些位元，而且我原本的Registers是struct，全是公開成員，另外定義一個FlagRegister class可以保持Flag的invariant。最後再用operator[]配合bitset、enum class來存取特定flag，成果簡直妙不可言。
+Flag暫存器我也做了額外處理，因為所有的指令都不會以1-byte資料的形式使用它，只會存取某些位元，而且我原本的Registers是struct，全是公開成員，另外定義一個FlagRegister class可以保持flag的invariant。最後再用operator[]配合bitset、enum class來存取特定flag，成果簡直妙不可言。
 
 於是暫存器最終的架構如下：
 ```c++
