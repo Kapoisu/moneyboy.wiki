@@ -1,0 +1,3 @@
+為了要完整地跑完整個boot ROM的流程，今天要思考如何架構記憶體相關的管理元件。首先要知道CPU（Central Processing Unit）、PPU（Picture Processing Unit）、APU（Audio Processing Unit）這三個模組都是需要存取記憶體的，我會用一個主要的Address Bus物件作為三者共通的記憶體存取介面。實體記憶體的部分，包含卡帶內的ROM與RAM、GameBoy內部的ROM（boot ROM）與RAM（VRAM、WRAM、OAM、HRAM），特殊的暫存器（Interrupt Enable Flag）；除此之外還有外部裝置的存取，這些裝置的IO端口也會對應到某個區段的記憶體位址。
+
+簡單來說，主要的Bus物件擁有0x10000大小的位址空間，除了某些區段固定對應到實體記憶體，其餘的部分會有banking的情況。不同區段的位址空間banking的規則也不盡相同，因為在現實的掌機中本來就是由不同的硬體元件控制。舉例來說，對應到卡帶的位址空間是由卡帶內含的MBC（Memory Banking Controller）在控制的，而MBC又有好幾個種類。理論上我們會使用不同的物件去實作這些banking元件，而且我們的Bus物件可以依照執行期的狀況去設定使用的元件。
