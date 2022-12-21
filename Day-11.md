@@ -5,4 +5,4 @@ SDL_Texture有三種模式：STATIC、STREAMING、TARGET。
 * STREAMING：必須使用SDL_LockTexture()與SDL_UnlockTexture()，在lock期間內推送資料。
 * TARGET：只要用SDL_RenderTarget()把這個texture設為目標，在使用RenderDraw系列函數時就會更新這個texture而非原本的SDL_Window。
 
-如果使用TARGET模式的話，我還是只能一次畫一個pixel，我不確定會不會因為使用了texture而變快。
+實際測試後發現，STATIC跟STREAMING花費的時間根本沒差，而TARGET因為還是只能一次畫一個pixel，效能一樣跟不上clock。我們的目標clock頻率是4.194304MHz，處理一個frame的資料總共會花費70224個cycle，也就是說我們只有大約1 / 4.194304e6 * 70224 = 0.167秒或16.7ms的時間。目前使用STATIC模式時在Release建置下處理一個frame大約需要7.3ms，而Debug建置下則要16s左右，這讓我有點擔心，畢竟我都還沒實作完所有元件就已經快跟不上了。不過現階段也不是處理效能問題的時候，還是先盡可能補齊必要的功能。
