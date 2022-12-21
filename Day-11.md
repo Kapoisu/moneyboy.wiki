@@ -1,0 +1,8 @@
+雖然完成了render background layer的邏輯，但一開始我遲遲看不到成果，因為我對於刷新畫面的時間點有一些誤解。不論是一次只輸入一個pixel的資料，還是一次輸入一整個frame，我們刷新的頻率依然都是每70224個cycle一次，這不僅僅是因為效能問題，如果畫面停留地不夠久的話，人眼是根本就看不到的。效能確實也是很大的問題，當我們把資料實際推送到顯示器時，花費的時間是你在記憶體處理資料時的好幾個數量級。另外在SDL2你必然要使用SDL_Texture去更新畫面的，如果直接使用RenderDraw系列的函數每次畫一個pixel，會讓你跟不上clock的頻率，亦即你沒辦法達到59.7Hz這樣的要求。
+
+SDL_Texture有三種模式：STATIC、STREAMING、TARGET。
+* STATIC：必須使用SDL_UpdateTexture()去更新texture，官方wiki的說是這是一個很慢的函數，有多慢我不知道。
+* STREAMING：必須使用SDL_LockTexture()與SDL_UnlockTexture()，在lock期間內推送資料。
+* TARGET：只要用SDL_RenderTarget()把這個texture設為目標，在使用RenderDraw系列函數時就會更新這個texture而非原本的SDL_Window。
+
+如果使用TARGET模式的話，我還是只能一次畫一個pixel，我不確定會不會因為使用了texture而變快。
