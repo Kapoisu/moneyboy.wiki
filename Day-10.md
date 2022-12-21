@@ -40,4 +40,4 @@ adjusted_id = (tile_id + 128 * is_signed_index) % 256;
 
 也就是調整我的unsigned ID對應的位置，讓0重新對應至0x8800。實際上效果一樣，我只是想避免強轉型。
 
-到這還沒完呢，上面已經提過了一個tile需要16個byte，我們還得去計算現在這個pixel的資料到底在哪個byte中；實際上應該是「哪些」byte，這點去看編碼方式就懂了。一個pixel雖然只需要2個bit，但是這兩個bit是分別儲存在兩個連續的byte中。經過一番折騰後，總算是把取得一個background layer的邏輯完成了。
+到這還沒完呢，上面已經提過了一個tile需要16個byte，我們還得去計算現在這個pixel的資料到底在哪個byte中；實際上應該是「哪些」byte，這點去看編碼方式就懂了。一個pixel雖然只需要2個bit，但是這2個bit是分別儲存在2個連續的byte中。經過一番折騰後，總算是把取得一個background layer的邏輯完成了。
