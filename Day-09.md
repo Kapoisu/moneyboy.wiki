@@ -4,4 +4,4 @@
 
 不過我今天不打算繼續跑這些測試，想嘗試一點不一樣的東西。我開始找一些可用的前端視窗框架，畢竟現階段最緊要的目標是要做出能展示的成果，那終究是要把前端處理好的，我決定先以SDL2作為初步嘗試。要注意使用第三方函式庫時，在CMake的find_package()會用兩種方式去尋找套件，一種是利用你自己寫的Find${PACKAGE_NAME}.cmake檔案去抓，這東西通常是放在你自己的專案架構；另一種情況是該函式庫有提供${PACKAGE_NAME}Config.cmake或是${PACKAGE_NAME}-config.cmake。SDL2的情況屬於後者，所以我們不需要再去寫FindSDL2.cmake。find_package()在查找這些檔案時也有一定的規則，如果沒有放在特定的目錄就必須額外指定路徑。
 
-我建議在下載SDL2之後，把它的root directory設為環境變數，之後重開編輯器就能讀取到，這樣在Windows上就能在預設的查找路徑中就能找到了。而Linux環境下似乎需要使用pkg-config套件進行額外設定，才能在專案中使用```#include "SDL.h"```而非```#include SDL2/SDL.h```，具體來說要怎麼做我不知道，我嘗試了一些方法但無法在CMake中完成這項設定。
+我建議在下載SDL2之後，把它的root directory設為環境變數，之後重開編輯器就能讀取到，這樣在Windows上就能在預設的查找路徑中就能找到了。而Linux環境下似乎需要使用pkg-config套件進行額外設定，才能在專案中使用```#include "SDL.h"```而非```#include SDL2/SDL.h```，具體來說要怎麼做我不知道，我嘗試了一些方法但無法在CMake中完成這項設定。反正我沒有在Linux系統上開發，暫時不需要處理這件事情。
