@@ -14,12 +14,12 @@
             │      SCY  |                   │          pixel is located,
           2 │           |                   │
           5 │          \|                   │          Y = (SCY + LCD Y) % 256,
-          6 │           ┼  ┌────────────────┼·······   X = (SCX + column index) % 256.
-            │          /|  │ View Port      │      ·
+          6 │·······    ┼  ┌────────────────┼·······   X = (SCX + column index) % 256.
+            │      ·   /|  │ Viewport       │      ·
           p │    LCD Y  |  │                │      ·   The coordinates above are calculated by pixels,
-          x │          \|  │                │      ·   we have to divide it by the number of pixels of
-            │           ┴  │← current line  │      ·   a tile's width (X) and height (Y) respectively.
-            │              │                │      ·
+          x │      ·   \|  │                │      ·   we have to divide it by the number of pixels of
+            │      ·    ┴  │← current line  │      ·   a tile's width (X) and height (Y) respectively.
+            │      ·       │                │      ·
             └──────────────┼────────────────┘      ·   In this case, a tile is 8 px * 8 px. Hence,
                            ·                       ·
                            ·························   Tile Map Index = (Y / 8) * 32 (tiles per row) + (X / 8).
