@@ -20,4 +20,3 @@ struct Registers {
     std::uint16_t program_counter;
 };
 ```
-不知道以後會不會再修改，目前來說很滿意了。
