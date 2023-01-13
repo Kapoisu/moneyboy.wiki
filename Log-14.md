@@ -17,4 +17,6 @@ blargg測試如果成功會出現如下圖的畫面：
 
 上述這些問題結合起來後，我甚至無法保證整個control flow是正確的。我在提出這些問題以前，社群裡有人推薦了我[ISSOtm/pandocs](https://github.com/ISSOtm/pandocs/blob/rendering-internals/src/Rendering_Internals.md)，這是gbdev/pandocs的一個分支，因為原本的pandocs實在不是非常可靠又缺少維護。雖然這一篇文章的內容不出我所料地也有上述的問題，不過作者很高興我能提出這些反饋，有時候他們並不清楚這些教學的閱讀者會有這些疑問。這個情況是可以理解的，因為他們在模擬器開發上早已累積了不少經驗，有許多知識對他們來說可能是理所當然的以致於沒有特地花篇幅描述。當然也有一種可能是作者對這些問題也沒有辦法明確地解答，畢竟Game Boy的硬體一定程度上還是一個黑箱。
 
-總而言之timing的部分是沒有辦法保證，但這不會阻止大部分的遊戲正常運作。我最終採用的一種相對簡單的方案：我只要保證在每次推送pixel時，我能取得正確的sprite pixel與background的pixel結合足矣。
+總而言之timing的部分是沒有辦法保證，但這不會阻止大部分的遊戲正常運作。我最終採用的一種相對簡單的方案：我只要保證在每次推送pixel時，我能取得正確的sprite pixel與background的pixel結合足矣。我的模擬器總算是達到運行一個遊戲的最低標準，對這個專案而言這是一個重大的里程碑，我花了兩個多月終於走到這一步。
+
+![Money Boy 2023-01-11 07-47-09](https://user-images.githubusercontent.com/38966207/212228992-9a68d81e-2751-4c16-b9b8-790658ca481c.gif)
