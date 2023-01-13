@@ -3,3 +3,14 @@ blargg測試如果成功會出現如下圖的畫面：
 ![image](https://user-images.githubusercontent.com/38966207/212064993-ff71f905-2dd7-4963-a69b-94e0a1ade7b2.png)
 
 至此cpu_instr.gb的11個測試全數通過，除了02-interrupts.gb會驗證interrupt的時機（以不算很嚴格的標準），其他測試都是驗證CPU指令的邏輯是否正確。
+
+現階段這個模擬器擁有正確的CPU指令邏輯、基本的顯示畫面以及處理interrupt的程序，已經可以嘗試看看Tetris World這類簡單的遊戲。這是一個僅有32KB ROM的遊戲，不需要任何MBC實作。（註：實際上它的程式有寫入ROM的行為，這在有MBC的卡帶上等同於切換memory bank的操作，可能開發者當時預期會在未來版本使用更大的記憶體。）如果PPU的實作正確的話會出現遊戲的著作權聲明畫面，大約停留6至8秒，接著就會進入遊戲的主選單。這裡要注意joypad內部狀態的初始值設定，之前有提過讀取joypad暫存器時其中4個bit是用來表示按鍵的狀態，這些bit的數值如果是1代表沒有按鍵被按下，0才是有按下；Tetris有個小設定：當你同時按下A、B、Start、Select四個鍵時會重啟遊戲，如果你錯誤地把所有暫存器都zero-initialized，就會一直觸發這個機制，導致你只能看到一片白畫面，這點現今很多教學都有提到了。我順便檢查了所有暫存器的初始值，同時不讓唯獨或未使用的bit被更改，即便這些數值可能不會影響遊戲實際運行。
+
+值得一提的是如果在主選單停留夠久的時間（精確地說是在背景音樂播放到一個段落時），會進入遊戲demo程序。我自己有下載SameBoy模擬器比對檢查畫面上有沒有不一致的情形，background layer的rendering似乎沒有問題。我看不到落下的方塊因為它們屬於sprite layer，但是方塊落到底部後會顯現在background layer之上。
+
+為了加上sprite layer我又花了好幾天研究，然而我並沒有得到滿意的成果，這是我目前為止卡住最久的階段。之前蒐集有關PPU的所有資料對於每個sprite花費的時間並沒有很明確的解釋，我一直被以下幾個問題困擾著：
+1. 在同一個cycle只能進行background fetching或sprite fetching其中之一，我知道在某些條件符合的情況下會從fetch background轉換至fetch sprite，但是具體來說是在哪個cycle或是在哪些事件之前（後）判斷這些條件並不清楚。
+2. 在所有你能找到的教學文件中都會提到：比對sprite的X座標與「目前的」X-counter（水平方向）來決定是否要啟動sprite fetching，這是一種很模糊的敘述。我盡可能地減少我需要維護的狀態變數，即便如此我還是有以下兩種記數器，對我而言它們都可以視為一種X方向上的座標。
+   * fetcher：從記憶體讀取資料放入shifter，每次增加8，因為8個pixels是一起被推送至shifter。
+   * shifter：把pixel的顏色資訊推送至LCD，每次增加1。
+3. 每個sprite會延長pixel transter階段6至11個cycles，延長1個cycle代表這個cycle內shifter沒有推送資料到LCD。在文件中可能偶有提及某些情況下會增（減）數個cycles，但是這些資訊實在太零散了。具體而言，為什麼最多是11個cycle？在哪些條件同時滿足的情況下造成這最大11個cycle的延遲？這些條件分別是在什麼時間點檢查？這些資訊都沒有被整理並以簡單易懂的方式描述。
